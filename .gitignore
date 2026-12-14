@@ -9,3 +9,6 @@ media/wave.svg
 Thumbs.db
 media/*.jpg
 !media/video-appicua-intro-poster.jpg
+media/logos/*.png
+appicua-pitch-organizaciones-contenido.md
+plan-implementacion.md

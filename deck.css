@@ -151,7 +151,6 @@
 .dk-statement { max-width: 1200px; font-size: var(--ap-f-6xl); font-weight: 300; }
 .dk-illus { position: absolute; inset: 0; pointer-events: none; }
 .dk-illus__rings { position: absolute; left: 1363px; top: 274px; width: 500px; height: 500px; overflow: visible; fill: none; stroke: var(--ap-color-gray-700); stroke-width: 1.5; }
-.dk-illus__rings circle:last-child { stroke: var(--ap-color-gray-800); }
 .dk-illus__flower { position: absolute; left: 1392px; top: 317px; width: 436px; height: auto; transform-origin: 50% 25%; }
 .dk-illus__tags { position: absolute; left: 1340px; top: 168px; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 26px; }
 .dk-illus__tags li, .dk-illus__file span { font: var(--ap-weight-regular) 20px/24px var(--ap-font-mono); letter-spacing: .4em; text-transform: uppercase; color: var(--ap-color-gray-400); white-space: pre; min-height: 24px; }
@@ -168,7 +167,6 @@
 .ap-animate .ap-slide .dk-illus__rings circle { stroke-dasharray: 1; stroke-dashoffset: 1; }
 .ap-animate .ap-slide.is-playing .dk-illus__flower { animation: dk-flower 1400ms var(--ap-ease-out) 700ms both, dk-float 7s ease-in-out 2100ms infinite alternate; }
 .ap-animate .ap-slide.is-playing .dk-illus__rings circle:first-child { animation: dk-ring 1600ms var(--ap-ease-out) 800ms both; }
-.ap-animate .ap-slide.is-playing .dk-illus__rings circle:last-child  { animation: dk-ring 1600ms var(--ap-ease-out) 1000ms both; }
 .ap-animate .ap-slide.is-playing .dk-illus__rings { animation: dk-spin 90s linear 2.4s infinite; transform-origin: 50% 50%; }
 .ap-animate .ap-slide.is-playing .dk-illus__line { animation: ap-draw 700ms var(--ap-ease-out) 1900ms both; }
 .ap-animate .ap-slide.is-playing .dk-illus__node--line { animation: dk-node 400ms var(--ap-ease-out) 2500ms both; }
@@ -220,9 +218,9 @@
 .dk-morph__mask { position: absolute; left: 980px; top: 120px; width: 400px; height: 372px; overflow: hidden; z-index: 1; }
 .dk-morph__img { position: absolute; left: 50%; display: none; transform: translateX(-50%); transform-origin: 50% 100%; }
 .dk-morph__img.is-on { display: block; }
-.dk-morph__img--faro    { top: 54px;  width: 232px; }
-.dk-morph__img--reloj   { top: 151px; width: 311px; }
-.dk-morph__img--piedras { top: 68px;  width: 281px; }
+.dk-morph__img--mapa    { top: 130px; width: 390px; }
+.dk-morph__img--brujula { top: 40px;  width: 250px; }
+.dk-morph__img--velero  { top: 30px;  width: 300px; }
 
 /* Con animación: todo queda montado y lo gobiernan las clases que pone deck.js */
 .ap-animate .dk-kw__word { display: block; position: absolute; left: 10px; top: 0; transform: translateY(110%); }
@@ -236,7 +234,7 @@
 .ap-animate .is-playing .dk-u-wave::after { animation: dk-wipe 1.1s var(--ap-ease-out) .8s both; }
 .ap-animate .is-playing .dk-u-arrow::after { transform-origin: left center; animation: dk-grow .9s var(--ap-ease-out) .95s both; }
 .ap-animate .is-playing .dk-u-arrow::before { animation: dk-tip .3s var(--ap-ease-out) 1.6s both; }
-.ap-animate .is-playing .dk-kw { animation: dk-box .6s var(--ap-ease-out) .5s both; }
+.ap-animate .is-playing .dk-kw { animation: dk-kw-box .6s var(--ap-ease-out) .5s both; }
 
 .ap-animate .dk-kw__word.is-in   { animation: dk-ln-in .75s var(--ap-ease-out) .32s both; }
 .ap-animate .dk-kw__word.is-out  { animation: dk-ln-out .4s var(--ap-ease-in) both; }
@@ -248,7 +246,8 @@
 @keyframes dk-wipe   { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes dk-grow   { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes dk-tip    { from { opacity: 0; } to { opacity: 1; } }
-@keyframes dk-box    { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+/* Antes se llamaba dk-box y pisaba la animación del recuadro «Research.pdf» de S2 (quedaba invisible) */
+@keyframes dk-kw-box { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes dk-img-in {
   from { transform: translateX(-50%) translateY(110%) rotate(14deg); }
   to   { transform: translateX(-50%) translateY(0) rotate(0deg); }
@@ -337,3 +336,15 @@
   backdrop-filter: blur(22px) saturate(140%);
 }
 .dk-glass .dk-offer--dark { background: rgba(33, 35, 33, .92); -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px); }
+
+/* ==========================================================================
+   v9 · Organizaciones: numeración de tarjetas, fuentes enlazadas, portada
+   ========================================================================== */
+.dk-n { font-family: var(--ap-font-mono); font-weight: var(--ap-weight-semibold); color: var(--ap-fg-brand); }
+.dk-sources a { color: inherit; text-decoration: underline; text-decoration-color: var(--ap-color-gray-300); text-underline-offset: 3px; }
+.dk-sources a:hover, .dk-sources a:focus-visible { color: var(--ap-fg-brand); text-decoration-color: currentColor; }
+/* S4: las cuatro tarjetas KPI con la misma altura (la 04 tiene la descripción más larga) */
+.dk-challenge .ap-kpi-card__box { min-height: 224px; }
+/* S5: la frase es más larga que en universidades; todo el bloque se corre a la izquierda */
+.dk-morph { left: 300px; }
+.dk-morph__mask { left: 869px; }
