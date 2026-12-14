@@ -386,3 +386,6 @@
 @keyframes dk-tree-in { from { opacity: 0; scale: .55; } to { opacity: 1; scale: 1; } }
 @media (prefers-reduced-motion: reduce) { .dk-tree { animation: none !important; opacity: 1 !important; } }
 @media print { .dk-tree { animation: none !important; opacity: 1 !important; } }
+
+/* S6: cada logo trae su alto en línea (misma área visual); sin topes de ancho/alto */
+.dk-logos--6 img, .dk-logos--6 .dk-logo--lg img { width: auto; max-width: none; max-height: none; }
