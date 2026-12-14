@@ -348,3 +348,41 @@
 /* S5: la frase es más larga que en universidades; todo el bloque se corre a la izquierda */
 .dk-morph { left: 300px; }
 .dk-morph__mask { left: 869px; }
+
+/* ==========================================================================
+   v10 · Portada con logotipo lima · S5 centrada · S6 logos 6×2 · S7 árboles en secuencia
+   ========================================================================== */
+/* Portada */
+.dk-cover-logo { display: block; align-self: flex-start; height: 44px; width: auto; }
+.dk-cover .ap-meta dd { margin-left: 0; }
+
+/* S5: frase centrada; la imagen va junto a «Transformamos», en una máscara más ancha */
+.dk-morph { left: 0; right: 0; top: 112px; text-align: center; font-size: 60px; font-weight: 300; }
+.dk-ln__in { position: relative; }
+.dk-hl, .dk-morph .dk-kw { font-weight: 700; color: var(--ap-color-secondary); }
+.dk-row1 { display: flex; justify-content: center; align-items: flex-end; gap: 28px; }
+.dk-row1 .dk-ln { flex: none; }
+.dk-morph__mask { position: relative; left: auto; top: auto; flex: none; width: 460px; height: 380px; margin-bottom: 30px; }
+.dk-morph__img--mapa    { top: auto; bottom: -10px; width: 330px; }
+.dk-morph__img--brujula { top: auto; bottom: -70px; width: 230px; }
+.dk-morph__img--velero  { top: auto; bottom: -24px; width: 270px; }
+.dk-u-arrow::after, .dk-u-arrow::before { font-weight: 400; }
+
+/* S6: título → logos en 2 filas de 6 → 3 columnas de texto */
+.dk-logos-label { margin-top: 48px; color: var(--ap-color-gray-400); }
+.dk-logos.dk-logos--6 { grid-template-columns: repeat(6, 1fr); margin-top: 12px; }
+.dk-logos--6 > * { height: 140px; border-bottom: 0; }
+.dk-logos--6 > *:nth-child(-n+6) { border-bottom: 1px solid var(--ap-slide-rule); }
+.dk-logos--6 img { max-width: 80%; max-height: 72px; }
+.dk-logos--6 .dk-logo--lg img { max-width: 88%; max-height: 100px; }
+.dk-pillars { margin-top: 56px; row-gap: 0; }
+
+/* S7: arbusto, árboles y bosque entran uno a uno (crecen desde la línea) */
+.ap-animate .ap-slide .dk-tree { opacity: 0; transform-origin: 50% 100%; }
+.ap-animate .ap-slide.is-playing .dk-tree { animation: dk-tree-in 900ms var(--ap-ease-out) both; }
+.ap-animate .ap-slide.is-playing .dk-tree--1 { animation-delay: 700ms; }
+.ap-animate .ap-slide.is-playing .dk-tree--2 { animation-delay: 1300ms; }
+.ap-animate .ap-slide.is-playing .dk-tree--3 { animation-delay: 1900ms; }
+@keyframes dk-tree-in { from { opacity: 0; scale: .55; } to { opacity: 1; scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .dk-tree { animation: none !important; opacity: 1 !important; } }
+@media print { .dk-tree { animation: none !important; opacity: 1 !important; } }
